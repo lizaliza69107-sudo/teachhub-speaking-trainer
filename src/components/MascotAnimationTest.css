@@ -1,0 +1,44 @@
+.mascot-test {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.mascot-test__btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--th-orange);
+  background: rgba(242, 107, 29, 0.15);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(242, 107, 29, 0.25);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mascot-test__btn:hover {
+  background: rgba(242, 107, 29, 0.28);
+  transform: translateY(-1px);
+}
+
+.mascot-test__btn--active {
+  background: var(--th-orange);
+  color: #0a0a0a;
+}
+
+.mascot-test__hint {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 22rem;
+}

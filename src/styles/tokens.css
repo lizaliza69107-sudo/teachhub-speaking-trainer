@@ -1,0 +1,11 @@
+:root {
+  /* TeachHub brand — orange sampled from mascot hoodie badge (~#F26B1D) */
+  --th-orange: #f26b1d;
+  --th-orange-soft: rgba(242, 107, 29, 0.15);
+  --th-black: #0a0a0a;
+  --th-white: #ffffff;
+  --th-muted: rgba(255, 255, 255, 0.48);
+
+  --th-display: 'Syne', 'Avenir Next', 'Segoe UI', sans-serif;
+  --th-sans: 'DM Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+}

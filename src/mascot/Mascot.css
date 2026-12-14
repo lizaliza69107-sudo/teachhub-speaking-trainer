@@ -1,0 +1,365 @@
+.mascot {
+  --mascot-tilt: 0deg;
+  --mascot-scale: 1;
+  --mascot-y: 0px;
+  --mascot-glow: transparent;
+  --mascot-filter: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  user-select: none;
+}
+
+.mascot--hero {
+  width: min(280px, 62vw);
+}
+
+.mascot--large {
+  width: min(240px, 56vw);
+}
+
+.mascot--medium {
+  width: min(170px, 44vw);
+}
+
+.mascot--conversation {
+  width: min(640px, 100%);
+  max-width: 100%;
+}
+
+.mascot--conversation .mascot__glow {
+  inset: 0;
+  filter: blur(28px);
+}
+
+.mascot__stage {
+  position: relative;
+  width: 100%;
+  /* Waist-up portrait — not a tiny circle */
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: visible;
+  background: transparent;
+}
+
+.mascot--conversation .mascot__stage {
+  aspect-ratio: 3 / 4;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.mascot--conversation {
+  /* Keep conversation idle motion subtler so the stage does not look skewed */
+  --mascot-tilt: 0deg;
+}
+
+.mascot--conversation.mascot--listening {
+  --mascot-tilt: -1.2deg;
+}
+
+.mascot--conversation.mascot--thinking {
+  --mascot-tilt: 1.6deg;
+}
+
+.mascot--conversation.mascot--disappointed {
+  --mascot-tilt: -2deg;
+}
+
+.mascot:not(.mascot--conversation) .mascot__stage {
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #1a1a1a 0%, #0a0a0a 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.mascot__glow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 40%;
+  background: var(--mascot-glow);
+  filter: blur(36px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.5s ease;
+}
+
+.mascot__figure {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform: translateY(var(--mascot-y)) rotate(var(--mascot-tilt)) scale(var(--mascot-scale));
+  transform-origin: 50% 70%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  filter: var(--mascot-filter);
+  will-change: transform;
+}
+
+.mascot__hat-layer {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 18%;
+}
+
+.mascot__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.mascot--conversation .mascot__canvas {
+  /* Soft bottom fade into UI — keeps desk clutter less dominant */
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+.mascot__state-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--th-muted);
+}
+
+.mascot__badge {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--th-orange);
+  color: #111;
+  box-shadow: 0 4px 16px rgba(242, 107, 29, 0.45);
+  animation: mascot-badge-in 0.35s ease;
+}
+
+.mascot__badge-note {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.mascot__badge--correct {
+  top: 14%;
+  right: 4%;
+}
+
+.mascot__badge--think {
+  top: 12%;
+  right: 6%;
+  background: #fff;
+  color: #111;
+}
+
+.mascot__badge--encourage {
+  top: 16%;
+  right: 5%;
+  display: none;
+}
+
+.mascot__ring {
+  position: absolute;
+  inset: 4%;
+  border-radius: 18px;
+  border: 2px solid rgba(242, 107, 29, 0.45);
+  z-index: 2;
+  pointer-events: none;
+  animation: mascot-ring-pulse 2.2s ease-in-out infinite;
+}
+
+.mascot--conversation .mascot__ring {
+  display: none; /* avoid a tilted/rectangular frame around the waist-up stage */
+}
+
+/* —— State machines —— */
+
+.mascot--neutral {
+  --mascot-tilt: 0deg;
+  --mascot-scale: 1;
+  --mascot-y: 0px;
+  --mascot-glow: transparent;
+}
+
+.mascot--neutral .mascot__figure {
+  animation: mascot-breathe 4.5s ease-in-out infinite;
+}
+
+.mascot--listening {
+  --mascot-tilt: -2.2deg;
+  --mascot-glow: rgba(242, 107, 29, 0.32);
+}
+
+.mascot--listening .mascot__figure {
+  animation: mascot-listen 3.4s ease-in-out infinite;
+}
+
+.mascot--listening .mascot__hat-layer {
+  animation: mascot-hat-micro 5s ease-in-out infinite;
+}
+
+.mascot--thinking {
+  --mascot-tilt: 3.2deg;
+  --mascot-y: 4px;
+  --mascot-glow: rgba(255, 255, 255, 0.1);
+  --mascot-filter: brightness(0.94);
+}
+
+.mascot--thinking .mascot__figure {
+  animation: mascot-think 2.8s ease-in-out infinite;
+}
+
+.mascot--speaking {
+  --mascot-tilt: 0deg;
+  --mascot-glow: rgba(242, 107, 29, 0.38);
+}
+
+.mascot--speaking .mascot__figure {
+  /* Keep still while mouth warps so jaw motion is not masked by body bob */
+  animation: none;
+}
+
+.mascot--correcting {
+  --mascot-tilt: -1.5deg;
+  --mascot-scale: 1.01;
+  --mascot-glow: rgba(242, 107, 29, 0.48);
+}
+
+.mascot--laughing {
+  --mascot-tilt: 2deg;
+  --mascot-glow: rgba(242, 107, 29, 0.28);
+}
+
+.mascot--laughing .mascot__figure {
+  animation: mascot-laugh 0.95s ease-in-out infinite;
+}
+
+.mascot--encouraging {
+  --mascot-tilt: 0deg;
+  --mascot-scale: 1.025;
+  --mascot-glow: rgba(242, 107, 29, 0.42);
+}
+
+.mascot--encouraging .mascot__figure {
+  animation: mascot-encourage 2.4s ease-in-out infinite;
+}
+
+.mascot--serious {
+  --mascot-tilt: 0deg;
+  --mascot-scale: 1;
+  --mascot-y: 2px;
+  --mascot-glow: rgba(255, 255, 255, 0.05);
+  --mascot-filter: contrast(1.05) brightness(0.95);
+}
+
+.mascot--disappointed {
+  --mascot-tilt: -4deg;
+  --mascot-y: 8px;
+  --mascot-scale: 0.97;
+  --mascot-glow: transparent;
+  --mascot-filter: brightness(0.85) saturate(0.85);
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.012);
+  }
+}
+
+@keyframes mascot-listen {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.2deg) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-3.4deg) scale(1.008);
+  }
+}
+
+@keyframes mascot-hat-micro {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(0.6deg);
+  }
+}
+
+@keyframes mascot-think {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(3.2deg);
+  }
+  50% {
+    transform: translateY(2px) rotate(4.4deg);
+  }
+}
+
+@keyframes mascot-laugh {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+}
+
+@keyframes mascot-encourage {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.025);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.04);
+  }
+}
+
+@keyframes mascot-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.85;
+  }
+}
+
+@keyframes mascot-badge-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot__figure,
+  .mascot__hat-layer,
+  .mascot__ring,
+  .mascot__badge {
+    animation: none !important;
+  }
+}

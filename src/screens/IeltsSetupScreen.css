@@ -1,0 +1,107 @@
+.ielts-setup {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem 5.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(242, 107, 29, 0.1), transparent 55%),
+    #080808;
+}
+
+.ielts-setup__header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.ielts-setup__note {
+  margin: 0.35rem 0 0;
+  max-width: 28rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ielts-setup__block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ielts-setup__block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ielts-setup__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ielts-setup__chip {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ielts-setup__chip--active {
+  border-color: var(--th-orange);
+  background: rgba(242, 107, 29, 0.15);
+  color: #fff;
+}
+
+.ielts-setup__questions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ielts-setup__qcard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  font: inherit;
+  color: inherit;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ielts-setup__qcard p {
+  flex-basis: 100%;
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ielts-setup__qcard--active {
+  border-color: var(--th-orange);
+  background: rgba(242, 107, 29, 0.1);
+}
+
+.ielts-setup__qcard:hover {
+  border-color: rgba(242, 107, 29, 0.4);
+}

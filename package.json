@@ -1,0 +1,38 @@
+{
+  "name": "teachhub-speaking-ai",
+  "private": true,
+  "description": "Speaking practice app for Free Talk and IELTS Speaking.",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/migrate.mjs",
+    "lint": "oxlint",
+    "test": "node --test server/*.test.mjs",
+    "preview": "vite preview",
+    "start": "node server/index.mjs",
+    "start:prod": "npm run build && node server/index.mjs",
+    "migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "bcryptjs": "^3.0.3",
+    "cookie": "^2.0.2",
+    "express": "^5.1.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie": "^0.6.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
